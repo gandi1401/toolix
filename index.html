@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="TOOLIX menyediakan 30 alat online gratis untuk kalkulator, foto, teks, konversi, dan generator. Praktis, cepat, dan mudah digunakan.">
+<meta name="keywords" content="alat online gratis, kalkulator online, kompres foto, konversi satuan, generator password, TOOLIX">
+<meta name="author" content="TOOLIX">
+<title>TOOLIX - 30+ Alat Online Gratis</title>
+
+<style>
+:root {
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#718096;
+  --primary:#2563eb;
+  --green:#10b981;
+  --border:#e5eaf2;
+  --soft:#edf3ff;
+  --shadow:0 5px 22px rgba(20,35,65,.06);
+}
+body.dark {
+  --bg:#0c1422;
+  --card:#162235;
+  --text:#edf3ff;
+  --muted:#a0aec0;
+  --border:#29384d;
+  --soft:#1c3150;
+  --shadow:0 5px 22px rgba(0,0,0,.15);
+}
+*{box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  transition:.2s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header {
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.nav {
+  max-width:1100px;
+  margin:auto;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo {
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--primary);
+}
+.logo span{color:var(--green)}
+.nav-right{display:flex;gap:9px;align-items:center}
+.icon-btn {
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:10px;
+  padding:9px 12px;
+}
+.hero {
+  background:linear-gradient(130deg,#10213f,#174b83,#147d79);
+  color:white;
+  padding:48px 18px 42px;
+  text-align:center;
+}
+.hero h1 {
+  font-size:clamp(30px,6vw,46px);
+  margin:0 0 12px;
+}
+.hero p {
+  color:#dce9fa;
+  max-width:570px;
+  line-height:1.6;
+  margin:0 auto 23px;
+}
+.search-wrap{max-width:600px;margin:auto;position:relative}
+.search {
+  width:100%;
+  padding:16px 18px 16px 48px;
+  border:0;
+  border-radius:14px;
+  outline:none;
+  font-size:15px;
+  box-shadow:0 5px 20px #07152b40;
+}
+.search-icon {
+  position:absolute;
+  left:17px;
+  top:14px;
+  color:#64748b;
+  font-size:20px;
+}
+main{max-width:1100px;margin:auto;padding:25px 17px 60px}
+.ad-area {
+  background:var(--card);
+  border:1px dashed var(--border);
+  color:var(--muted);
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  font-size:12px;
+  margin:8px 0 25px;
+}
+.categories {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:4px 0 16px;
+  scrollbar-width:thin;
+}
+.cat {
+  white-space:nowrap;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:10px 16px;
+  background:var(--card);
+  color:var(--text);
+  font-size:13px;
+}
+.cat.active {
+  background:var(--primary);
+  border-color:var(--primary);
+  color:white;
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0 17px;
+}
+.section-head h2{font-size:21px;margin:0}
+.count{font-size:12px;color:var(--muted)}
+.tools {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.tool {
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:15px;
+  padding:18px 13px;
+  text-align:left;
+  color:var(--text);
+  box-shadow:var(--shadow);
+  transition:.2s;
+  min-width:0;
+}
+.tool:hover {
+  transform:translateY(-3px);
+  border-color:var(--primary);
+}
+.tool-icon {
+  width:43px;height:43px;
+  border-radius:12px;
+  background:var(--soft);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  margin-bottom:12px;
+}
+.tool h3{font-size:14px;margin:0 0 7px}
+.tool p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin:0;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  padding:28px 15px;
+  font-size:12px;
+  line-height:2;
+}
+footer a{color:var(--primary);text-decoration:none;margin:0 7px}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:50;
+  padding:15px;
+  overflow-y:auto;
+  align-items:center;
+  justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box {
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--card);
+  border-radius:19px;
+  padding:22px;
+  box-shadow:0 20px 60px #0004;
+}
+.modal-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:18px;
+}
+.modal-head h2{font-size:20px;margin:0}
+.close {
+  border:0;
+  background:var(--soft);
+  color:var(--text);
+  border-radius:9px;
+  padding:8px 12px;
+  font-size:18px;
+}
+.field{margin-bottom:14px}
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+.field input,.field select,.field textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+.field textarea{min-height:110px;resize:vertical}
+.btn {
+  border:0;
+  background:var(--primary);
+  color:white;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:bold;
+  margin:4px 4px 4px 0;
+}
+.btn.secondary{background:#64748b}
+.result {
+  background:var(--soft);
+  padding:15px;
+  border-radius:11px;
+  margin-top:14px;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+  font-size:14px;
+}
+.result strong{font-size:20px}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.preview {
+  display:block;
+  max-width:100%;
+  max-height:260px;
+  margin:12px auto;
+  border-radius:10px;
+}
+.hidden{display:none}
+@media(max-width:760px){
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tool{padding:15px 11px}
+ .hero{padding:38px 17px}
+}
+@media(min-width:761px) and (max-width:950px){
+ .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">TOOL<span>IX</span></div>
+    <div class="nav-right">
+      <button class="icon-btn" onclick="toggleDark()" aria-label="Ganti tema">🌙</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Semua Alat, Satu Tempat.</h1>
+  <p>Gunakan berbagai alat online gratis untuk membantu pekerjaanmu. Cepat, praktis, dan mudah digunakan.</p>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input class="search" id="search" placeholder="Cari alat yang kamu butuhkan..." oninput="renderTools()">
+  </div>
+</section>
+
+<main>
+  <div class="ad-area">
+    <!-- TEMPAT IKLAN ADSTERRA -->
+    Ruang iklan
+  </div>
+
+  <div class="categories" id="categories"></div>
+
+  <div class="section-head">
+    <h2 id="sectionTitle">Semua Alat</h2>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="tools" id="tools"></div>
+
+  <div class="ad-area">
+    <!-- TEMPAT IKLAN ADSTERRA KEDUA -->
+    Ruang iklan
+  </div>
+</main>
+
+<footer>
+  <div style="font-size:22px;font-weight:900;color:var(--primary)">TOOLIX</div>
+  Tools Made Simple.
+  <br>
+  <a href="tentang.html">Tentang</a>
+  <a href="privasi.html">Privasi</a>
+  <a href="disclaimer.html">Disclaimer</a>
+  <a href="kontak.html">Kontak</a>
+  <br>
+  © <span id="year"></span> TOOLIX. All Rights Reserved.
+</footer>
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2 id="modalTitle">Alat</h2>
+   <button class="close" onclick="closeModal()">✕</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+<script>
+const categories=[
+ "Semua","Kalkulator","Gambar","Teks","Konversi","Generator"
+];
+
+const tools=[
+ {id:"calc",name:"Kalkulator",icon:"🧮",cat:"Kalkulator",desc:"Hitung operasi matematika dasar."},
+ {id:"age",name:"Kalkulator Umur",icon:"🎂",cat:"Kalkulator",desc:"Hitung umur berdasarkan tanggal lahir."},
+ {id:"percent",name:"Kalkulator Persentase",icon:"％",cat:"Kalkulator",desc:"Hitung persentase dari suatu angka."},
+ {id:"discount",name:"Kalkulator Diskon",icon:"🏷️",cat:"Kalkulator",desc:"Hitung harga setelah diskon."},
+ {id:"bmi",name:"Kalkulator BMI",icon:"⚖️",cat:"Kalkulator",desc:"Hitung indeks massa tubuh."},
+
+ {id:"compress",name:"Kompres Foto",icon:"🗜️",cat:"Gambar",desc:"Kurangi ukuran file gambar."},
+ {id:"resize",name:"Ubah Ukuran Foto",icon:"📐",cat:"Gambar",desc:"Ubah lebar dan tinggi foto."},
+ {id:"convertimg",name:"Konversi Foto",icon:"🖼️",cat:"Gambar",desc:"Simpan gambar sebagai JPG, PNG, atau WebP."},
+ {id:"rotate",name:"Putar Foto",icon:"🔄",cat:"Gambar",desc:"Putar foto sesuai kebutuhan."},
+ {id:"grayscale",name:"Foto Hitam Putih",icon:"⚫",cat:"Gambar",desc:"Ubah foto menjadi hitam putih."},
+
+ {id:"words",name:"Penghitung Kata",icon:"📝",cat:"Teks",desc:"Hitung kata, karakter, dan kalimat."},
+ {id:"case",name:"Ubah Huruf",icon:"🔠",cat:"Teks",desc:"Ubah huruf besar dan kecil."},
+ {id:"spaces",name:"Pembersih Spasi",icon:"🧹",cat:"Teks",desc:"Hapus spasi berlebihan."},
+ {id:"reverse",name:"Balik Teks",icon:"↔️",cat:"Teks",desc:"Balik urutan tulisan."},
+ {id:"slug",name:"Pembuat Slug",icon:"🔗",cat:"Teks",desc:"Ubah judul menjadi URL slug."},
+
+ {id:"length",name:"Konversi Panjang",icon:"📏",cat:"Konversi",desc:"Meter, kilometer, cm, dan mm."},
+ {id:"weight",name:"Konversi Berat",icon:"⚖️",cat:"Konversi",desc:"Kilogram, gram, dan pon."},
+ {id:"temp",name:"Konversi Suhu",icon:"🌡️",cat:"Konversi",desc:"Celcius, Fahrenheit, dan Kelvin."},
+ {id:"data",name:"Konversi Data",icon:"💾",cat:"Konversi",desc:"Byte, KB, MB, dan GB."},
+ {id:"volume",name:"Konversi Volume",icon:"🧪",cat:"Konversi",desc:"Liter, mililiter, dan meter kubik."},
+ {id:"area",name:"Konversi Luas",icon:"📐",cat:"Konversi",desc:"Meter persegi, hektare, dan km²."},
+ {id:"speed",name:"Konversi Kecepatan",icon:"🚗",cat:"Konversi",desc:"Km/jam, m/s, dan mph."},
+ {id:"time",name:"Konversi Waktu",icon:"⏱️",cat:"Konversi",desc:"Detik, menit, jam, dan hari."},
+
+ {id:"password",name:"Generator Password",icon:"🔐",cat:"Generator",desc:"Buat kata sandi acak."},
+ {id:"random",name:"Angka Acak",icon:"🎲",cat:"Generator",desc:"Hasilkan angka acak."},
+ {id:"uuid",name:"Generator UUID",icon:"🆔",cat:"Generator",desc:"Buat kode UUID unik."},
+ {id:"color",name:"Pemilih Warna",icon:"🎨",cat:"Generator",desc:"Pilih warna dan dapatkan kode HEX."},
+ {id:"gradient",name:"Generator Gradient",icon:"🌈",cat:"Generator",desc:"Buat kode CSS gradient."},
+ {id:"base64",name:"Base64 Encoder",icon:"🔡",cat:"Generator",desc:"Encode dan decode teks Base64."}
+];
+
+let activeCategory="Semua";
+let currentObjectURL=null;
+
+function renderCategories(){
+ document.getElementById("categories").innerHTML=categories.map(c=>
+ `<button class="cat ${activeCategory===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`
+ ).join("");
+}
+
+function setCategory(c){
+ activeCategory=c;
+ renderCategories();
+ renderTools();
+}
+
+function renderTools(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=tools.filter(t=>
+ (activeCategory==="Semua"||t.cat===activeCategory)&&
+ (t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q))
+ );
+ document.getElementById("sectionTitle").textContent=activeCategory==="Semua"?"Semua Alat":activeCategory;
+ document.getElementById("count").textContent=filtered.length+" alat";
+ document.getElementById("tools").innerHTML=filtered.map(t=>
+ `<button class="tool" onclick="openTool('${t.id}')">
+ <div class="tool-icon">${t.icon}</div>
+ <h3>${t.name}</h3><p>${t.desc}</p></button>`
+ ).join("")||"<p>Tidak ada alat yang ditemukan.</p>";
+}
+
+function toggleDark(){document.body.classList.toggle("dark")}
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+ if(currentObjectURL){URL.revokeObjectURL(currentObjectURL);currentObjectURL=null}
+}
+function outsideClose(e){if(e.target.id==="modal")closeModal()}
+function showModal(id,title,html){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalBody").innerHTML=html;
+ document.getElementById("modal").classList.add("show");
+}
+function field(label,id,type="number",placeholder="Masukkan nilai"){
+ return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`;
+}
+function selectField(label,id,options){
+ return `<div class="field"><label>${label}</label><select id="${id}">${options.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("")}</select></div>`;
+}
+function result(id,html){document.getElementById(id).innerHTML=html}
+function copyText(text){
+ navigator.clipboard.writeText(String(text)).then(()=>alert("Berhasil disalin!")).catch(()=>alert("Tidak dapat menyalin. Silakan salin secara manual."));
+}
+function outputBox(id="out"){return `<div class="result" id="${id}">Hasil akan muncul di sini.</div>`}
+
+function openTool(id){
+ const t=tools.find(x=>x.id===id);
+ let html="";
+ switch(id){
+
+ case "calc":
+ html=field("Angka pertama","a")+selectField("Operasi","op",[["+","+ Penjumlahan"],["-","− Pengurangan"],["*","× Perkalian"],["/","÷ Pembagian"]])+field("Angka kedua","b")+`<button class="btn" onclick="run('calc')">Hitung</button>`+outputBox();break;
+
+ case "age":
+ html=`<div class="field"><label>Tanggal lahir</label><input id="date" type="date"></div><button class="btn" onclick="run('age')">Hitung umur</button>`+outputBox();break;
+
+ case "percent":
+ html=field("Persentase (%)","a")+field("Dari angka","b")+`<button class="btn" onclick="run('percent')">Hitung</button>`+outputBox();break;
+
+ case "discount":
+ html=field("Harga awal (Rp)","a")+field("Diskon (%)","b")+`<button class="btn" onclick="run('discount')">Hitung harga</button>`+outputBox();break;
+
+ case "bmi":
+ html=field("Berat badan (kg)","a")+field("Tinggi badan (cm)","b")+`<button class="btn" onclick="run('bmi')">Hitung BMI</button>`+outputBox();break;
+
+ case "compress":case "resize":case "convertimg":case "rotate":case "grayscale":
+ html=`<div class="field"><label>Pilih foto</label><input type="file" id="file" accept="image/*" onchange="loadImage()"></div><div id="imageOptions"></div><div id="imagePreview"></div><div id="imageResult"></div>`;break;
+
+ case "words":
+ html=`<div class="field"><label>Masukkan teks</label><textarea id="txt" oninput="run('words')" placeholder="Ketik atau tempel teks di sini..."></textarea></div>`+outputBox();break;
+
+ case "case":
+ html=`<div class="field"><label>Masukkan teks</label><textarea id="txt" placeholder="Masukkan teks..."></textarea></div><button class="btn" onclick="run('case','upper')">HURUF BESAR</button><button class="btn secondary" onclick="run('case','lower')">huruf kecil</button><button class="btn secondary" onclick="run('case','title')">Title Case</button>`+outputBox();break;
+
+ case "spaces":
+ case "reverse":
+ case "slug":
+ html=`<div class="field"><label>Masukkan teks</label><textarea id="txt" placeholder="Masukkan teks..."></textarea></div><button class="btn" onclick="run('${id}')">Proses</button>`+outputBox();break;
+
+ case "length":case "weight":case "data":case "volume":case "area":case "speed":case "time":
+ {
+ const configs={
+ length:{units:[["m","Meter"],["km","Kilometer"],["cm","Sentimeter"],["mm","Milimeter"],["mile","Mil"],["ft","Kaki"]],f:[1,1000,.01,.001,1609.344,.3048]},
+ weight:{units:[["kg","Kilogram"],["g","Gram"],["mg","Miligram"],["lb","Pound"],["ton","Ton metrik"]],f:[1,.001,.000001,.45359237,1000]},
+ data:{units:[["B","Byte"],["KB","Kilobyte"],["MB","Megabyte"],["GB","Gigabyte"],["TB","Terabyte"]],f:[1,1024,1048576,1073741824,1099511627776]},
+ volume:{units:[["l","Liter"],["ml","Mililiter"],["m3","Meter kubik"],["gal","Galon AS"]],f:[1,.001,1000,3.785411784]},
+ area:{units:[["m2","Meter persegi"],["km2","Kilometer persegi"],["ha","Hektare"],["are","Are"]],f:[1,1000000,10000,100]},
+ speed:{units:[["kmh","Km/jam"],["ms","Meter/detik"],["mph","Mil/jam"]],f:[1,3.6,1.609344]},
+ time:{units:[["s","Detik"],["min","Menit"],["h","Jam"],["day","Hari"]],f:[1,60,3600,86400]}
+ };
+ const c=configs[id];
+ html=field("Nilai","a")+
+ selectField("Dari satuan","from",c.units)+
+ selectField("Ke satuan","to",c.units)+
+ `<button class="btn" onclick="run('${id}')">Konversi</button>`+outputBox();
+ break;
+ }
+
+ case "temp":
+ html=field("Nilai suhu","a")+selectField("Dari",[ "from" ][0],[["C","Celcius"],["F","Fahrenheit"],["K","Kelvin"]])+selectField("Ke","to",[["C","Celcius"],["F","Fahrenheit"],["K","Kelvin"]])+`<button class="btn" onclick="run('temp')">Konversi</button>`+outputBox();break;
+
+ case "password":
+ html=field("Panjang password","a")+`<div class="field"><label><input type="checkbox" id="symbols" checked> Sertakan simbol</label></div><button class="btn" onclick="run('password')">Buat password</button>`+outputBox();break;
+
+ case "random":
+ html=field("Angka minimum","a")+field("Angka maksimum","b")+`<button class="btn" onclick="run('random')">Acak angka</button>`+outputBox();break;
+
+ case "uuid":
+ html=`<button class="btn" onclick="run('uuid')">Buat UUID</button>`+outputBox();break;
+
+ case "color":
+ html=`<div class="field"><label>Pilih warna</label><input id="colorPick" type="color" value="#2563eb" oninput="run('color')" style="height:60px"></div>`+outputBox();break;
+
+ case "gradient":
+ html=`<div class="field"><label>Warna pertama</label><input id="c1" type="color" value="#2563eb"></div><div class="field"><label>Warna kedua</label><input id="c2" type="color" value="#10b981"></div><button class="btn" onclick="run('gradient')">Buat gradient</button>`+outputBox();break;
+
+ case "base64":
+ html=`<div class="field"><label>Masukkan teks</label><textarea id="txt" placeholder="Masukkan teks..."></textarea></div><button class="btn" onclick="run('base64','encode')">Encode</button><button class="btn secondary" onclick="run('base64','decode')">Decode</button>`+outputBox();break;
+ }
+ showModal(id,t.name,html);
+}
+
+function val(id){return document.getElementById(id).value}
+function num(id){return Number(val(id))}
+function fmt(n){return Number(n).toLocaleString("id-ID",{maximumFractionDigits:8})}
+
+function run(id,mode){
+ let a,b,r;
+ switch(id){
+ case "calc":
+ a=num("a");b=num("b");
+ if(!Number.isFinite(a)||!Number.isFinite(b))return;
+ const op=val("op");
+ if(op==="/"&&b===0)return result("out","Tidak bisa membagi dengan nol.");
+ r=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b;
+ result("out","<strong>"+fmt(r)+"</strong>");break;
+
+ case "age":
+ const birth=new Date(val("date")+"T00:00:00");
+ if(!val("date")||birth>new Date())return result("out","Masukkan tanggal lahir yang benar.");
+ const now=new Date();
+ let years=now.getFullYear()-birth.getFullYear();
+ let months=now.getMonth()-birth.getMonth();
+ let days=now.getDate()-birth.getDate();
+ if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+ if(months<0){years--;months+=12}
+ result("out",`<strong>${years} tahun ${months} bulan ${days} hari</strong>`);break;
+
+ case "percent":
+ r=num("a")/100*num("b");
+ result("out","Hasil: <strong>"+fmt(r)+"</strong>");break;
+
+ case "discount":
+ a=num("a");b=num("b");
+ r=a-(a*b/100);
+ result("out",`Harga setelah diskon: <strong>Rp ${fmt(r)}</strong><br>Potongan: Rp ${fmt(a-r)}`);break;
+
+ case "bmi":
+ a=num("a");b=num("b")/100;
+ if(a<=0||b<=0)return result("out","Masukkan berat dan tinggi yang benar.");
+ r=a/(b*b);
+ result("out",`BMI: <strong>${fmt(r)}</strong><br>${r<18.5?"Berat badan kurang":r<25?"Rentang normal":r<30?"Berat badan berlebih":"Obesitas"}<p class="hint">Hasil BMI hanya perkiraan skrining, bukan diagnosis medis.</p>`);break;
+
+ case "words":
+ a=val("txt").trim();
+ result("out",`Kata: <strong>${a?a.split(/\s+/).length:0}</strong><br>Karakter: ${val("txt").length}<br>Tanpa spasi: ${val("txt").replace(/\s/g,"").length}<br>Kalimat: ${(a.match(/[.!?]+/g)||[]).length}`);break;
+
+ case "case":
+ a=val("txt");
+ r=mode==="upper"?a.toUpperCase():mode==="lower"?a.toLowerCase():a.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase());
+ result("out",`<div id="copyResult">${escapeHTML(r)}</div><button class="btn" onclick="copyText(document.getElementById('copyResult').innerText)">Salin hasil</button>`);break;
+
+ case "spaces":
+ r=val("txt").trim().replace(/\s+/g," ");
+ result("out",`<div id="copyResult">${escapeHTML(r)}</div><button class="btn" onclick="copyText(document.getElementById('copyResult').innerText)">Salin</button>`);break;
+
+ case "reverse":
+ r=Array.from(val("txt")).reverse().join("");
+ result("out",`<div id="copyResult">${escapeHTML(r)}</div><button class="btn" onclick="copyText(document.getElementById('copyResult').innerText)">Salin</button>`);break;
+
+ case "slug":
+ r=val("txt").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ result("out",`<strong id="copyResult">${escapeHTML(r)}</strong><br><button class="btn" onclick="copyText('${r}')">Salin</button>`);break;
+
+ case "temp":
+ a=num("a");
+ const from=val("from"),to=val("to");
+ let c=from==="C"?a:from==="F"?(a-32)*5/9:a-273.15;
+ r=to==="C"?c:to==="F"?c*9/5+32:c+273.15;
+ result("out","Hasil: <strong>"+fmt(r)+" "+to+"</strong>");break;
+
+ case "length":case "weight":case "data":case "volume":case "area":case "speed":case "time":
+ {
+ const factors={
+ length:[1,1000,.01,.001,1609.344,.3048],
+ weight:[1,.001,.000001,.45359237,1000],
+ data:[1,1024,1048576,1073741824,1099511627776],
+ volume:[1,.001,1000,3.785411784],
+ area:[1,1000000,10000,100],
+ speed:[1,3.6,1.609344],
+ time:[1,60,3600,86400]
+ };
+ const units={
+ length:["m","km","cm","mm","mile","ft"],
+ weight:["kg","g","mg","lb","ton"],
+ data:["B","KB","MB","GB","TB"],
+ volume:["l","ml","m³","gal"],
+ area:["m²","km²","ha","are"],
+ speed:["km/jam","m/detik","mph"],
+ time:["detik","menit","jam","hari"]
+ };
+ const f=factors[id];
+ const fromIndex=units[id].indexOf(document.getElementById("from").value);
+ const toIndex=units[id].indexOf(document.getElementById("to").value);
+ r=num("a")*f[fromIndex]/f[toIndex];
+ result("out","Hasil: <strong>"+fmt(r)+" "+units[id][toIndex]+"</strong>");
+ break;
+ }
+
+ case "password":
+ a=Math.max(4,Math.min(128,Math.floor(num("a")||16)));
+ let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+ if(document.getElementById("symbols").checked)chars+="!@#$%&*_-+=";
+ const randomBytes=new Uint32Array(a);
+ crypto.getRandomValues(randomBytes);
+ r=Array.from(randomBytes,x=>chars[x%chars.length]).join("");
+ result("out",`<strong id="copyResult">${r}</strong><br><button class="btn" onclick="copyText('${r}')">Salin password</button>`);break;
+
+ case "random":
+ a=Math.ceil(num("a"));b=Math.floor(num("b"));
+ if(!Number.isFinite(a)||!Number.isFinite(b)||b<a||b-a>1000000000)return result("out","Rentang angka tidak valid.");
+ const random=new Uint32Array(1);crypto.getRandomValues(random);
+ r=a+(random[0]%(b-a+1));
+ result("out","Angka acak: <strong>"+r+"</strong>");break;
+
+ case "uuid":
+ r=crypto.randomUUID();
+ result("out",`<strong id="copyResult">${r}</strong><br><button class="btn" onclick="copyText('${r}')">Salin UUID</button>`);break;
+
+ case "color":
+ r=val("colorPick");
+ result("out",`<div style="background:${r};height:65px;border-radius:10px"></div><strong>${r.toUpperCase()}</strong><br><button class="btn" onclick="copyText('${r}')">Salin kode</button>`);break;
+
+ case "gradient":
+ a=val("c1");b=val("c2");
+ r=`linear-gradient(135deg, ${a}, ${b})`;
+ result("out",`<div style="height:75px;border-radius:10px;background:${r}"></div><p id="copyResult">${r}</p><button class="btn" onclick="copyText('${r}')">Salin CSS</button>`);break;
+
+ case "base64":
+ a=val("txt");
+ try{
+ r=mode==="encode"?btoa(unescape(encodeURIComponent(a))):decodeURIComponent(escape(atob(a)));
+ result("out",`<div id="copyResult">${escapeHTML(r)}</div><button class="btn" onclick="copyText(document.getElementById('copyResult').innerText)">Salin hasil</button>`);
+ }catch(e){result("out","Teks Base64 tidak valid atau tidak dapat diproses.")}
+ break;
+ }
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+let sourceImage=null;
+function loadImage(){
+ const file=document.getElementById("file").files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/"))return alert("Pilih file gambar.");
+ if(file.size>20*1024*1024)return alert("Ukuran gambar maksimal 20 MB.");
+ const reader=new FileReader();
+ reader.onload=e=>{
+ const img=new Image();
+ img.onload=()=>{
+ sourceImage=img;
+ let id=document.getElementById("modalTitle").textContent;
+ let options="";
+ if(id==="Kompres Foto"){
+ options=`<div class="field"><label>Kualitas (0.1 - 1)</label><input id="quality" type="number" min=".1" max="1" step=".1" value=".7"></div><button class="btn" onclick="processImage('compress')">Kompres</button>`;
+ }else if(id==="Ubah Ukuran Foto"){
+ options=`<p class="hint">Ukuran asli: ${img.width} × ${img.height} px</p>${field("Lebar (px)","iw")} ${field("Tinggi (px)","ih")}<button class="btn" onclick="processImage('resize')">Ubah ukuran</button>`;
+ }else if(id==="Konversi Foto"){
+ options=`${selectField("Format tujuan","format",[["image/jpeg","JPG"],["image/png","PNG"],["image/webp","WebP"]])}<button class="btn" onclick="processImage('convert')">Konversi</button>`;
+ }else{
+ options=`<button class="btn" onclick="processImage('${id==="Putar Foto"?"rotate":"gray"}')">${id==="Putar Foto"?"Putar 90°":"Jadikan hitam putih"}</button>`;
+ }
+ document.getElementById("imageOptions").innerHTML=options;
+ document.getElementById("imagePreview").innerHTML=`<p class="hint">Pratinjau foto asli</p><img class="preview" src="${e.target.result}">`;
+ document.getElementById("imageResult").innerHTML="";
+ };
+ img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+function processImage(mode){
+ if(!sourceImage)return;
+ const canvas=document.createElement("canvas");
+ let w=sourceImage.width,h=sourceImage.height;
+ if(mode==="resize"){
+ w=Math.max(1,Math.min(5000,Number(val("iw"))||w));
+ h=Math.max(1,Math.min(5000,Number(val("ih"))||h));
+ }
+ if(mode==="rotate"){canvas.width=h;canvas.height=w}
+ else{canvas.width=w;canvas.height=h}
+ const ctx=canvas.getContext("2d");
+ if(mode==="rotate"){
+ ctx.translate(canvas.width/2,canvas.height/2);
+ ctx.rotate(Math.PI/2);
+ ctx.drawImage(sourceImage,-w/2,-h/2,w,h);
+ }else{
+ ctx.drawImage(sourceImage,0,0,w,h);
+ }
+ if(mode==="gray"){
+ const pixels=ctx.getImageData(0,0,w,h);
+ for(let i=0;i<pixels.data.length;i+=4){
+ const v=.299*pixels.data[i]+.587*pixels.data[i+1]+.114*pixels.data[i+2];
+ pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;
+ }
+ ctx.putImageData(pixels,0,0);
+ }
+ let type="image/jpeg",quality=.85;
+ if(mode==="convert")type=val("format");
+ if(mode==="compress")quality=Math.max(.1,Math.min(1,Number(val("quality"))||.7));
+ if(type==="image/png")quality=undefined;
+ canvas.toBlob(blob=>{
+ if(!blob)return alert("Gagal memproses foto.");
+ if(currentObjectURL)URL.revokeObjectURL(currentObjectURL);
+ currentObjectURL=URL.createObjectURL(blob);
+ const oldSize=document.getElementById("file").files[0].size;
+ const ext=type==="image/png"?"png":type==="image/webp"?"webp":"jpg";
+ document.getElementById("imageResult").innerHTML=`
+ <div class="result">
+ Berhasil!<br>
+ Ukuran hasil: <strong>${(blob.size/1024).toFixed(1)} KB</strong>
+ ${mode==="compress"?`<br>Ukuran awal: ${(oldSize/1024).toFixed(1)} KB`:""}
+ <img class="preview" src="${currentObjectURL}">
+ <a class="btn" style="display:inline-block;text-decoration:none" href="${currentObjectURL}" download="toolix-hasil.${ext}">Download hasil</a>
+ </div>`;
+ },type,quality);
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCategories();
+renderTools();
+</script>
+</body>
+</html>
